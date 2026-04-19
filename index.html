@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simulador de Lotes de Pollos</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f0f2f1; }
+        .card { background: white; padding: 20px; border-radius: 10px; max-width: 400px; margin: auto; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { color: #2e7d32; text-align: center; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 16px; }
+        .resultado { background: #e8f5e9; padding: 15px; border-radius: 5px; margin-top: 20px; }
+        .dato { font-weight: bold; color: #1b5e20; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Simulador de Lotes</h2>
+        <label>¿Cuántos pollos quieres vender al día?</label>
+        <input type="number" id="meta" placeholder="Ej: 5" oninput="calcular()">
+        
+        <div id="resultados" class="resultado" style="display:none;">
+            <p>Tu compra semanal: <span id="lote" class="dato"></span> pollitos</p>
+            <p>Costo del lote semanal: <span id="costoLote" class="dato"></span> Gs.</p>
+            <p>Ventas al mes: <span id="ventasMes" class="dato"></span> pollos</p>
+            <p>Inversión total por mes: <span id="costoMes" class="dato"></span> Gs.</p>
+        </div>
+    </div>
+
+    <script>
+        function calcular() {
+            const meta = document.getElementById('meta').value;
+            const res = document.getElementById('resultados');
+            
+            if(meta > 0) {
+                res.style.display = 'block';
+                // Lógica: 39 pollitos para 35 ventas (proporcional)
+                const loteSemanal = Math.ceil((meta * 7) * 1.114); // 1.114 cubre la mortalidad de 39 vs 35
+                const costoPorPollo = 7200 + 17800; // 25.000 total
+                
+                document.getElementById('lote').innerText = loteSemanal;
+                document.getElementById('costoLote').innerText = (loteSemanal * costoPorPollo).toLocaleString();
+                document.getElementById('ventasMes').innerText = meta * 30;
+                document.getElementById('costoMes').innerText = (loteSemanal * 4 * costoPorPollo).toLocaleString();
+            } else {
+                res.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
